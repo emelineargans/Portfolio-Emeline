@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emeline Argans — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFFFFF;--cream2:#FFFFFF;--cream3:#DDD5C8;--kaki:#5A5828;--kaki2:#7A7840;--kaki3:#3A3818;--ink:#181614;--ink2:#383430;--muted:#8A8478;--white:#FAF8F4;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content:space-between;align-items:center;padding:0 3.5rem;height:68px;background:rgba(250,250,250);backdrop-filter:blur(14px);border-bottom:.5px solid var(--cream3);}
+.nav-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;height:100%;}
+.nav-links a{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:0 1.1rem;display:flex;align-items:center;border-left:.5px solid var(--cream3);transition:color .2s,background .2s;}
+.nav-links a:last-child{border-right:.5px solid var(--cream3);}
+.nav-links a:hover{color:var(--ink2);background:var(--cream2);}
+.nav-links a.active{color:var(--ink);font-weight:500;background:var(--cream2);}
+.psw{display:flex;gap:.4rem;margin-left:1.2rem;}
+.sw{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.6rem 1.5rem;border:.5px solid var(--kaki);background:transparent;color:var(--kaki);font-family:'Space Grotesk',sans-serif;transition:all .2s;cursor:pointer;font-weight:400;}
+.sw.on,.sw:hover{background:var(--kaki);color:var(--cream);}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:68px;flex-direction:column;}
+.page.active{display:flex;}
+.page-body{flex:1;}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:55% 45%;height:calc(100vh - 68px);max-height:720px;}
+.hero-l{padding:3rem 3.5rem 2.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--white);position:relative;}
+.eyebrow{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:2;border-left:2px solid var(--kaki);padding-left:1rem;margin-bottom:1.5rem;}
+.big-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:400;line-height:.88;margin-bottom:1.5rem;}
+.big-name em{font-style:italic;color:var(--kaki);display:block;}
+.sub-tags{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;gap:1.8rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.sub-tags span::before{content:'—';margin-right:.4rem;color:var(--kaki);}
+.cta-row{display:flex;gap:.7rem;flex-wrap:wrap;}
+.btn{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:.62rem 1.3rem;border:1px solid var(--kaki);transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;background:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;}
+.btn.fill{background:var(--kaki);color:var(--cream);}
+.btn.fill:hover{background:var(--kaki3);border-color:var(--kaki3);}
+.btn.outline{color:var(--kaki);}
+.btn.outline:hover{background:var(--kaki);color:var(--cream);}
+.hero-r{position:relative;overflow:hidden;background:var(--cream2);}
+.hero-r img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.hero-tag{position:absolute;bottom:2.5rem;left:2.5rem;font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;background:var(--kaki);color:var(--cream);padding:.42rem 1.3rem;}
+
+/* INDEX BAR */
+.idx-bar{display:flex;gap:0;border-bottom:.5px solid var(--cream3);overflow-x:auto;background:var(--white);}
+.idx-bar a{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:.95rem 1.6rem;border-right:.5px solid var(--cream3);white-space:nowrap;transition:color .2s,background .2s;}
+.idx-bar a:hover{color:var(--kaki);background:var(--cream2);}
+
+/* STRIP */
+.strip{display:grid;grid-template-columns:1fr 2fr 1fr;padding:3.5rem;gap:3rem;background:var(--white);border-bottom:.5px solid var(--cream3);}
+.sn{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--kaki);line-height:1;}
+.sl{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+.strip-text{font-size:.93rem;line-height:1.95;color:var(--ink2);}
+.strip-text strong{font-weight:500;color:var(--kaki);font-style:italic;font-family:'Playfair Display',serif;}
+.strip-links{display:flex;flex-direction:column;gap:.6rem;align-items:flex-end;justify-content:center;}
+
+/* SECTION */
+.sec{padding:5rem 3.5rem;border-bottom:.5px solid var(--cream3);}
+.sec.alt{background:var(--cream2);}
+.sec.dark{background:var(--ink);color:var(--white);}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;}
+.stag{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;}
+.stit{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:400;line-height:1.05;}
+.smeta{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:2.2;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.75rem;}
+.gasym{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:.75rem;}
+
+/* PHOTO */
+.ph{overflow:hidden;background:var(--cream3);cursor:zoom-in;}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease;}
+.ph:hover img{transform:scale(1.04);}
+.pc{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.4rem;}
+.pp{aspect-ratio:2/3;max-height:480px;}.pt{aspect-ratio:3/4;}.pw{aspect-ratio:4/3;}.ps{aspect-ratio:1;}
+
+/* PUB */
+.pub-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.pub-ph{overflow:hidden;background:var(--ink);cursor:zoom-in;}
+.pub-ph img{width:100%;display:block;transition:transform .7s;filter:contrast(1.05);}
+.pub-ph:hover img{transform:scale(1.03);}
+
+/* APT */
+.apt{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:.5rem;}
+.apt .ph:nth-child(1){grid-column:span 2;}
+.apt .ph:nth-child(4){grid-column:span 2;}
+
+/* INSTA */
+.insta-sec{background:var(--ink);padding:.8rem 3.5rem;text-align:center;}
+.insta-handle{display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--kaki2);margin:.3rem 0 .4rem;text-decoration:none;transition:color .2s;}
+.insta-handle:hover{color:var(--white);}
+.insta-sub{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;max-width:700px;margin:0 auto 2rem;}
+.ic{aspect-ratio:1;background:var(--ink2);transition:opacity .3s;cursor:pointer;}
+.ic:hover{opacity:.6;}
+
+/* CONTACT */
+.cwrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.crow{display:flex;gap:1.4rem;align-items:flex-start;padding:1.1rem 0;border-bottom:.5px solid var(--cream3);}
+.cbul{width:6px;height:6px;border-radius:50%;background:var(--kaki);flex-shrink:0;margin-top:.4rem;}
+.ctype{font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.cval{font-size:.93rem;color:var(--ink);text-decoration:none;display:block;margin-top:.2rem;transition:color .2s;}
+.cval:hover{color:var(--kaki);}
+.cphoto{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;}
+
+/* ABOUT PAGE */
+.about-layout{display:grid;grid-template-columns:45% 55%;min-height:calc(100vh - 68px);}
+.about-img{overflow:hidden;position:sticky;top:68px;height:calc(100vh - 68px);}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.about-content{padding:3rem 4rem;background:var(--white);display:flex;flex-direction:column;justify-content:center;}
+.about-block{margin-bottom:2rem;}
+.about-block-title{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.6rem;font-weight:500;}
+.about-block p{font-size:.93rem;line-height:1.95;color:var(--ink2);}
+.about-block p em{font-family:'Playfair Display',serif;color:var(--kaki);}
+
+/* INO */
+.ino-big{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,5.5rem);font-weight:900;line-height:.85;letter-spacing:-.02em;text-transform:uppercase;}
+.ino-sub{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki);margin-bottom:1rem;font-weight:500;}
+.ino-body{font-size:.88rem;line-height:1.9;color:var(--ink2);margin-top:1.2rem;max-width:430px;}
+.ino-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem;}
+.ino-tag{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink2);padding:.32rem .85rem;color:var(--ink2);border-radius:100px;text-decoration:none;transition:all .2s;display:inline-block;}
+a.ino-tag:hover{background:var(--kaki);color:var(--cream);border-color:var(--kaki);}
+.small-img{max-width:260px;overflow:hidden;cursor:zoom-in;border:.5px solid var(--cream3);}
+.small-img img{width:100%;display:block;transition:transform .3s;}
+.small-img:hover img{transform:scale(1.03);}
+.ino-2col{display:grid;grid-template-columns:1fr 1.8fr;gap:4rem;align-items:start;}
+.ino-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.ino-card{background:var(--cream2);padding:1.65rem;}
+.ino-card.dk{background:var(--ink);color:var(--white);}
+.ino-card.brd{background:transparent;border:.5px solid var(--cream3);padding:1.65rem;}
+.ino-csub{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.3rem;}
+.ino-card.dk .ino-csub{color:var(--kaki2);}
+.ino-ct{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin:.25rem 0 .55rem;}
+.ino-cp{font-size:.78rem;line-height:1.78;color:var(--ink2);}
+.ino-card.dk .ino-cp{color:rgba(240,234,224,.62);}
+.ino-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+.ino-sm{background:var(--cream3);padding:1.4rem;}
+.ino-sm p{font-size:.78rem;line-height:1.75;color:var(--ink2);margin-top:.3rem;}
+.comp-grid{display:grid;grid-template-columns:repeat(6,1fr);border-top:.5px solid var(--cream3);border-left:.5px solid var(--cream3);}
+.comp-cell{padding:1.6rem 1rem;border-right:.5px solid var(--cream3);border-bottom:.5px solid var(--cream3);text-align:center;}
+.comp-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--kaki);line-height:1;}
+.comp-l{font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.38rem;line-height:1.8;}
+
+/* FOOTER */
+footer{padding:1.4rem 3.5rem;display:flex;justify-content:space-between;align-items:center;background:var(--cream2);border-top:.5px solid var(--cream3);}
+.foot-name{font-family:'Playfair Display',serif;font-style:italic;font-size:.93rem;color:var(--kaki);}
+footer p{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+
+/* LIGHTBOX */
+.lb{display:none;position:fixed;inset:0;background:rgba(24,22,20,.96);z-index:1000;align-items:center;justify-content:center;}
+.lb.on{display:flex;}
+.lb img{max-width:90vw;max-height:90vh;object-fit:contain;}
+.lb-x{position:absolute;top:1.4rem;right:1.4rem;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:none;border:1px solid rgba(240,234,224,.3);padding:.42rem .9rem;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:background .2s;}
+.lb-x:hover{background:rgba(255,255,255,.1);}
+
+/* ANIM */
+@keyframes fu{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.hero-l>*{animation:fu .7s ease both;}
+.hero-l>*:nth-child(1){animation-delay:.05s;}
+.hero-l>*:nth-child(2){animation-delay:.15s;}
+.hero-l>*:nth-child(3){animation-delay:.26s;}
+.hero-l>*:nth-child(4){animation-delay:.38s;}
+
+@media(max-width:860px){
+  nav{padding:0 1.2rem;}
+  .nav-links{display:none;}
+  .hero,.about-layout{grid-template-columns:1fr;}
+  .hero-r{height:55vw;}
+  .about-img{height:55vw;}
+  .sec,.strip{padding:3.5rem 1.5rem;}
+  .strip{grid-template-columns:1fr;gap:1.5rem;}
+  .strip-links{align-items:flex-start;}
+  .g3,.g4,.gasym,.ino-2col,.ino-cards,.ino-3col,.pub-grid,.cwrap{grid-template-columns:1fr;}
+  .apt{grid-template-columns:1fr 1fr;}
+  .ig{grid-template-columns:repeat(3,1fr);}
+  .comp-grid{grid-template-columns:repeat(3,1fr);}
+  footer{flex-direction:column;gap:.5rem;padding:1.2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="goPage('photo','accueil');return false;">Emeline Argans</a>
+  <div class="nav-links" id="nl-photo" style="display:none;">
+    <a href="#" onclick="goPage('photo','apropos');return false;" data-pg="apropos">À propos</a>
+    <a href="#" onclick="goPage('photo','studio');return false;" data-pg="studio">Studio</a>
+    <a href="#" onclick="goPage('photo','exterieur');return false;" data-pg="exterieur">Extérieur</a>
+    <a href="#" onclick="goPage('photo','couple');return false;" data-pg="couple">Couple</a>
+    <a href="#" onclick="goPage('photo','apt235');return false;" data-pg="apt235">APT 235</a>
+    <a href="#" onclick="goPage('photo','etudes');return false;" data-pg="etudes">Études</a>
+    <a href="#" onclick="goPage('photo','contact');return false;" data-pg="contact">Contact</a>
+  </div>
+  <div class="nav-links" id="nl-ino">
+    <a href="#" onclick="goPage('ino','apropos-ino');return false;" data-pg="apropos-ino">À propos</a>
+    <a href="#" onclick="goPage('ino','ecrit');return false;" data-pg="ecrit">Écrit</a>
+    <a href="#" onclick="goPage('ino','oral');return false;" data-pg="oral">Oral</a>
+    <a href="#" onclick="goPage('ino','osint');return false;" data-pg="osint">OSINT</a>
+    <a href="#" onclick="goPage('ino','pao');return false;" data-pg="pao">PAO</a>
+    <a href="#" onclick="goPage('ino','videos');return false;" data-pg="videos">Vidéos</a>
+    <a href="#" onclick="goPage('ino','photos-ino');return false;" data-pg="photos-ino">Photos</a>
+  </div>
+  <div class="psw">
+    <button class="sw on" id="sw-ino" onclick="switchPortfolio('ino')">BUT INO</button>
+    <button class="sw" id="sw-photo" onclick="switchPortfolio('photo')">Photographie</button>
+  </div>
+</nav>
+
+<!-- ===================== PHOTO PAGES ===================== -->
+
+<!-- ACCUEIL PHOTO -->
+
+
+<div class="page" id="pg-accueil" data-portfolio="photo">
+  <section class="hero">
+    <div class="hero-l">
+      <p class="eyebrow">Étudiante en 3ème année de BUT<br>Communication Numérique — Parcours INO<br>IUT Bordeaux Montaigne · 2025</p>
+      <h1 class="big-name"><em>Emeline</em>Argans</h1>
+
+      <div class="cta-row">
+        <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill">↗ @pixemyy</a>
+        <button class="btn outline" onclick="goPage('photo','apropos')">À propos</button>
+        <button class="btn outline" onclick="switchPortfolio('ino')">Portfolio BUT INO →</button>
+      </div>
+      <svg style="margin-top:3rem;width:78px;display:block;" viewBox="0 0 80 60" fill="none">
+        <path d="M10 12 L20 7 L15 22 L25 17 L20 32" stroke="#5A5828" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M32 10 L42 5 L37 20 L47 15 L42 30" stroke="#5A5828" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M6 44 L56 41" stroke="#5A5828" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10 52 L60 48" stroke="#5A5828" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="hero-r">
+      <img referrerpolicy="no-referrer" src="https://i.postimg.cc/YScBTKrP/Portrait-moi.jpg" alt="Emeline Argans photographe">
+      <span class="hero-tag">Portfolio Photographie</span>
+    </div>
+  </section>
+  <div class="idx-bar">
+    <a href="#" onclick="goPage('photo','etudes');return false;">01 / Études</a>
+    <a href="#" onclick="goPage('photo','apt235');return false;">02 / APT 235</a>
+    <a href="#" onclick="goPage('photo','studio');return false;">03 / Studio</a>
+    <a href="#" onclick="goPage('photo','couple');return false;">04 / Couple</a>
+    <a href="#" onclick="goPage('photo','exterieur');return false;">05 / Extérieur</a>
+    <a href="#" onclick="goPage('photo','contact');return false;">Contact</a>
+  </div>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-apropos" data-portfolio="photo">
+  <section class="about-layout">
+    <div class="about-img">
+      <img referrerpolicy="no-referrer" src="https://i.postimg.cc/YScBTKrP/Portrait-moi.jpg" alt="Emeline Argans">
+    </div>
+    <div class="about-content">
+      <p class="stag">À propos de moi</p>
+      <h2 class="stit" style="margin-bottom:2.5rem;">Emeline Argans</h2>
+      <div class="about-block">
+        <p class="about-block-title">Qui suis-je ?</p>
+        <p>Je suis quelqu'un de curieuse et créative, toujours en mouvement. La photographie occupe une place importante dans mon parcours créatif. L'ensemble du processus me passionne : créer une ambiance, partager le moment avec les différents modèles, puis prendre le temps de sélectionner et retoucher les images pour <em style="font-family:'Playfair Display',serif;color:var(--kaki);">raconter ce qui s'y est vécu</em>. Chaque shooting est différent.</p>
+      </div>
+      <div class="about-block">
+        <p class="about-block-title">Ma vision</p>
+        <p>J'aime construire des univers cohérents — travailler la lumière, le cadrage, la mise en scène — pour servir un propos et m'adapter à un public ou à un client. En studio comme lors de mes couvertures d'événements, je cherche à créer des images qui ont une intention, un regard posé avec soin et précision sur ce qui m'entoure.</p>
+      </div>
+      <div class="about-block">
+        <p class="about-block-title">Parcours & formation</p>
+        <p>Actuellement en 3ème année de BUT Information-Communication, parcours INO à l'IUT Bordeaux Montaigne. La danse, la mode, la vidéo et les langues nourrissent constamment ma sensibilité artistique — notamment à travers le collectif <em>EGG Creww</em> que je co-gère depuis plusieurs années.</p>
+      </div>
+      <div class="cta-row" style="margin-top:2rem;">
+        <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill">↗ @pixemyy</a>
+        <a href="mailto:emeline.argans@gmail.com" class="btn outline">emeline.argans@gmail.com</a>
+        <a href="tel:0783978473" class="btn outline">07 83 97 84 73</a>
+      </div>
+    </div>
+  </section>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-studio" data-portfolio="photo">
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">01 / Studio</p><h2 class="stit">Studio — Couleur</h2></div>
+      <div class="smeta">Portrait — Couleur<br>Fond gris neutre<br>Personnes & Animaux</div>
+    </div>
+    <div style="columns:4;column-gap:3px;line-height:0;">
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/k6xF0B1c/DSC00991-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/d44vPGh7/DSC01064-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/C3djRTT7/DSC01244-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/Cs0rzytW/DSC01436-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/N6RTXdwC/DSC00972-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/Gvw3NwXS/DSC01045-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/zVbCmrRv/DSC01256-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/NnQyNTQx/DSC01344-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/27q1kZrw/DSC00981-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/0jwyb6wg/DSC01041-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/N6HD9CSP/DSC01270-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/wNVT26SK/DSC01342-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/C5yTkHKC/DSC00997-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/1JB9PvcC/DSC01026-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/dw3WCtM0/DSC01271-retouche-2.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/C3WQjzWm/DSC01317-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/Y7SN5thW/DSC00970-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/m56xVLcR/DSC01066-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/BV25CSBQ/DSC01237-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/TBVBbTyZ/DSC01382-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/nMJQKg2M/DSC01083-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/VY7C8gFL/DSC01259-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/rRvXCHh1/DSC01373-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/YB0Wq7kn/DSC01040-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/hFxjvD80/DSC01266-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/3mnt1dKy/DSC01324-retouche.jpg" alt="Studio" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+    </div>
+
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ces séances studio en couleur m'ont permis d'explorer la diversité des sujets : portraits humains et animaux, postures variées, relations entre le modèle et l'appareil photo. Travailler sur fond neutre exige une attention particulière à la lumière et à la direction de pose.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ces séances ont renforcé ma capacité à adapter ma direction artistique en fonction de chaque profil. La lumière en studio demande une précision constante — chaque réglage change l'ambiance de l'image.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="sh">
+      <div><p class="stag">01 / Studio</p><h2 class="stit">NB Studio</h2></div>
+      <div class="smeta">Portrait — Noir & Blanc<br>Fond neutre<br>Mood éditorial</div>
+    </div>
+    <div style="columns:4;column-gap:3px;line-height:0;">
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/LzKGTB8J/DSC01064-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/999JGz6P/DSC01266-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/MkKspQQ6/DSC01402-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/VYMh9cCT/DSC00993-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/chWCcds1/DSC01270-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/GQ1bj8vd/DSC01381-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/tM1XMLxW/DSC01041-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/B5xJHtk2/DSC01244-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/ym52MN1m/DSC01337-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/nqZvnbXX/DSC01026-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/F4J0gJFG/DSC01271-nb-2.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/PsB81ZTs/DSC01360-nb-2.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/XZMJ2dPz/DSC01040-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/7NvNCXbD/DSC01220-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+      <div style="break-inside:avoid;margin-bottom:3px;"><img referrerpolicy="no-referrer" src="https://i.ibb.co/wNxsNj55/DSC01415-nb.jpg" alt="Studio NB" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)"></div>
+    </div>
+
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Passer en N&B, c'est choisir de s'affranchir de la couleur pour se concentrer sur l'essentiel : les formes, les contrastes, la texture de la peau, l'expression du regard. Chaque image gagne en intemporalité.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Le travail en N&B m'a appris à penser la lumière différemment — sans couleur pour guider l'œil, la lumière et l'ombre deviennent les seuls outils narratifs. Un exercice qui a profondément affiné ma lecture des images et ma façon de cadrer.</p>
+      </div>
+    </div>
+  </section>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;margin-top:1rem;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-exterieur" data-portfolio="photo">
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">02 / Portrait extérieur</p><h2 class="stit">Portraits<br>Extérieur</h2></div>
+      <div class="smeta">Portrait — Lumière naturelle<br>Extérieur — Couleur & N&B<br>Bordeaux & alentours</div>
+    </div>
+    <div style="columns:4;column-gap:3px;line-height:0;max-width:880px;">
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/Y9Qz8GNJ/DSC01793-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/525K9rFc/DSC02140-3.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/bwqWn8Pj/DSC01981-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/cHCFm49P/DSC02134-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/1RcKqF38/DSC01783-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/ncqf70Db/DSC02070-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/qqdjdXMd/DSC01834-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/Y0m85DwZ/DSC02089-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/6qRgrpTG/DSC02025-3.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/T32Nw9jy/DSC01873-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/tgSKycL7/DSC02058-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/X7LxTCRt/DSC01798-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/G2T5RmP0/DSC01904-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/HxFF8yYP/DSC02042-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/Xvp2KYDP/DSC01841-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/0jpX6XHw/DSC01899-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/TPwsk9hF/DSC01966-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/L6KrHL0n/DSC02013-2.jpg" alt="Extérieur" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Sortir du studio, c'est accepter de composer avec l'imprévu : la lumière change, le vent bouge les cheveux, un passant traverse le cadre. La nature et l'environnement urbain deviennent des éléments à part entière de la photographie.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Photographier en extérieur m'a appris à lire la lumière naturelle — heure dorée, ombre douce, contre-jour — et à m'adapter rapidement. C'est un exercice d'improvisation permanente qui développe l'instinct et la réactivité.</p>
+      </div>
+    </div>
+  </section>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-couple" data-portfolio="photo">
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">03 / Couple</p><h2 class="stit">Séances<br>Couple</h2></div>
+      <div class="smeta">Portrait — Couple<br>Studio & Extérieur<br>Couleur & N&B</div>
+    </div>
+    <!-- Photos à venir -->
+    <div style="columns:4;column-gap:3px;line-height:0;max-width:880px;">
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/sDdMPH1t/DSC02490-4.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/pT5dzKvN/DSC02425-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/Fzjsnm7N/DSC02424-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/65fpr9kq/DSC02418-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/tgYRGFY7/DSC02413.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/Qt7XHsgF/DSC02396.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/MKqWKCvh/DSC02377.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/T3HG0hCY/DSC02374.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/yd0H7jBV/DSC02371-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/zXzr1TQv/DSC02360-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/50dhKzv0/DSC02352-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/hPPHYcJf/DSC02350.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/Z5X20NwL/DSC02347-2.jpg" alt="Couple" style="width:100%;display:block;cursor:zoom-in;" onclick="openLb(this)">
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">La photographie de couple, c'est avant tout capturer une complicité, un regard, une émotion partagée. L'enjeu est de créer un espace où les deux personnes se sentent à l'aise pour que l'authenticité transparaisse naturellement dans les images.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ces séances m'ont appris à diriger avec douceur, à guider sans imposer, et à rester à l'affût des instants spontanés qui font les plus belles images. La relation entre les sujets devient elle-même un outil de composition.</p>
+      </div>
+    </div>
+  </section>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-apt235" data-portfolio="photo">
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">04 / APT 235</p><h2 class="stit">APT 235</h2></div>
+      <div class="smeta">Couverture d'événement<br>Photos pour entreprise<br>Couleur — Ambiance</div>
+    </div>
+    <!-- Photos APT 235 -->
+    <div style="columns:4;column-gap:3px;line-height:0;">
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/BnwCB43p/10-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/1Rc2cnj4/14-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/zBv01vkp/DSC04485.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/vHKMRxLN/1-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/8C29whGR/4-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/SRTG1h91/siege-couleur.jpg" alt="APT 235 — couleur" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/x1003V5C/11-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/kGBS4t69/4-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/bvc9BLGk/1-couleur.jpg" alt="APT 235 — couleur" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/X725RWJB/6-retouche.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/vHmgLKz6/3-retouche-2.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+      <div style="break-inside:avoid;margin-bottom:3px;">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/8zVGPQx8/3-retouche-2.jpg" alt="APT 235" style="width:100%;display:block;" onclick="openLb(this)">
+      </div>
+    </div>
+    <div style="margin-top:2rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">APT 235, c'est un studio de tatouage pour lequel j'ai eu la chance de réaliser une couverture photo. L'enjeu était de capturer l'ambiance du lieu, les gestes précis des tatoueurs, les expressions des clients — bref, créer du contenu visuel qui raconte ce qui se passe dans cet espace à la fois intime et créatif.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Cette expérience m'a appris à me fondre dans un environnement, à anticiper les instants sans les perturber. J'ai dû adapter mes réglages rapidement à la lumière du lieu, travailler la discrétion tout en restant attentive à la composition. Un exercice précieux pour développer mon instinct photographique.</p>
+      </div>
+    </div>
+
+  </section>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-etudes" data-portfolio="photo">
+
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">Photos — Études</p><h2 class="stit">"Interview"</h2></div>
+      <div class="smeta">IUT Bordeaux Montaigne<br>BUT Communication Numérique<br>Profondeur de champ — Portrait<br>Jibril Kongo &amp; Noa Chouquet</div>
+    </div>
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="ph" style="aspect-ratio:4/3;max-height:420px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/XvhfJSqc/interview-Argans-Emeline.jpg" alt="Interview — Jibril Kongo & Noa Chouquet"></div>
+      <p style="margin-top:.55rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--ink);">"Interview"</span> <span style="font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">— Jibril Kongo &amp; Noa Chouquet</span></p>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ce projet consistait à mettre en scène un dialogue visuel en jouant sur la profondeur de champ : un personnage flou de dos au premier plan, un autre net en arrière-plan. Ce jeu de netteté m'a appris à diriger le regard du spectateur et à donner une intention narrative à une simple image.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retiens</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Jouer sur la mise au point pour raconter une histoire m'a révélé l'importance de la composition dans la narration photographique. Chaque élément dans le cadre — net ou flou — participe au sens de l'image. C'est un exercice qui a profondément changé ma façon de regarder et de photographier.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01b — High-Key / Low-Key -->
+  <section class="sec alt">
+    <div class="sh">
+      <div><p class="stag">Photos — Études</p><h2 class="stit">High-Key<br>&amp; Low-Key</h2></div>
+      <div class="smeta">IUT Bordeaux Montaigne<br>BUT Communication Numérique<br>Lumière studio — Portrait<br>Charmasson Diane · Elora Républicain</div>
+    </div>
+    <div class="g2">
+      <div>
+        <div class="ph" style="aspect-ratio:3/4;max-height:370px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/HLKwxDnz/High-Argans-Emeline.jpg" alt="High-Key — Charmasson Diane"></div>
+        <p style="margin-top:.55rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--ink);">High-Key</span> <span style="font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">— Charmasson Diane</span></p>
+      </div>
+      <div>
+        <div class="ph" style="aspect-ratio:3/4;max-height:370px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/tgf3TQJD/Low-Argans-Emeline.jpg" alt="Low-Key — Elora Républicain"></div>
+        <p style="margin-top:.55rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--ink);">Low-Key</span> <span style="font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">— Elora Républicain</span></p>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Explorer deux approches opposées : le low-key, jouant sur les ombres et les contrastes forts, et le high-key, misant sur la lumière et les tonalités claires. J'ai appris à maîtriser les réglages nécessaires pour chaque ambiance, en jouant avec l'éclairage, le fond et la posture des modèles.</p></div>
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">La postproduction Photoshop a affiné l'esthétique de chaque image. Ce projet m'a permis de mieux comprendre l'importance de la lumière dans la construction d'un message visuel et d'enrichir ma pratique photographique.</p></div>
+    </div>
+  </section>
+
+  <!-- 02 — Publicité -->
+  <section class="sec alt">
+    <div class="sh">
+      <div><p class="stag">02 / Publicité</p><h2 class="stit">Habanita<br>Molinard</h2></div>
+      <div class="smeta">Reproduction publicitaire<br>Parfumeur depuis 1849<br>Studio — Photoshop<br>Laura Cocq-Duche · Emeline Argans</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;align-items:start;">
+      <div>
+        <div class="pub-ph" style="aspect-ratio:2/3;max-height:380px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/BvyT69bM/Pub-Argans-Emeline.jpg" alt="Reproduction Habanita Molinard — Emeline Argans"></div>
+        <p style="margin-top:.5rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.88rem;color:var(--ink);">Reproduction</span> <span style="font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">— Emeline Argans</span></p>
+      </div>
+      <div>
+        <div class="pub-ph" style="aspect-ratio:2/3;max-height:380px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/Jzb1DxLm/1-h-Do-WKpr-F5h-LAMm-Jku19JCQ.jpg" alt="Originale — Habanita Molinard"></div>
+        <p style="margin-top:.5rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.88rem;color:var(--ink);">Originale</span> <span style="font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">— Habanita Molinard</span></p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.75rem;">
+        <div>
+          <div class="pub-ph" style="aspect-ratio:3/4;max-height:195px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/Zq0P4Kb7/DSC-0023-Copie-Original.jpg" alt="Pose — Emeline Argans · Photo Laura Cocq-Duche"></div>
+          <p style="margin-top:.35rem;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Pose — Emeline Argans · Photo Laura Cocq-Duche</p>
+        </div>
+        <div>
+          <div class="pub-ph" style="aspect-ratio:3/4;max-height:195px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/9fSdM50P/IMG-4544.png" alt="Pose — Emeline Argans · Photo Diane Charmasson" style="object-position:center 35%;"></div>
+          <p style="margin-top:.35rem;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Pose — Emeline Argans · Photo Diane Charmasson</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:flex;gap:3rem;align-items:center;">
+      <svg style="width:100px;flex-shrink:0;" viewBox="0 0 100 42" fill="none"><path d="M4 26 L14 13 L24 33 L36 9 L48 28 L60 4 L72 25 L84 15 L94 28" stroke="#5A5828" stroke-width="2" stroke-linecap="round"/></svg>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+        <div>
+          <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+          <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Pour ce projet, j'ai endossé un double rôle : photographe et modèle. L'objectif était de reproduire une publicité de parfum — Habanita Molinard — en respectant son esthétique, son ambiance et sa composition visuelle. J'ai ainsi appris à analyser une image publicitaire dans ses moindres détails pour en capter l'essence.</p>
+        </div>
+        <div>
+          <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+          <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Recréer l'éclairage, la pose et l'atmosphère m'a aidée à mieux comprendre les codes de la photographie commerciale. La phase de postproduction sur Photoshop a consolidé mes compétences en retouche, en ajustant les teintes et les contrastes pour me rapprocher au maximum de l'original, tout en développant mon œil critique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — 3 Éclairages -->
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">03 / Studio</p><h2 class="stit">3 Éclairages</h2></div>
+      <div class="smeta">Maîtrise de la lumière<br>Portrait studio — Noir & Blanc<br>Charmasson Diane</div>
+    </div>
+    <div style="max-width:720px;margin:0 auto;">
+      <div class="ph" style="aspect-ratio:21/9;overflow:hidden;" onclick="openLb(this)">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/HLKwxDnt/Eclairage-Argans-Emeline.jpg" alt="3 éclairages — Charmasson Diane" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:.5rem;">
+        <p class="pc" style="color:var(--kaki);font-weight:500;text-align:center;">Éclairage de biais</p>
+        <p class="pc" style="color:var(--kaki);font-weight:500;text-align:center;">Éclairage de face</p>
+        <p class="pc" style="color:var(--kaki);font-weight:500;text-align:center;">Éclairage libre — Clair / Obscur</p>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Expérimenter trois types de lumières : de face, de biais, et un éclairage libre en clair-obscur. J'ai pu comparer leurs effets sur le sujet, affiner mes réglages en studio et comprendre l'impact de chaque choix lumineux sur l'ambiance générale de la photo.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ces exercices ont été très formateurs, autant sur le plan technique que créatif. Comprendre l'impact de chaque source lumineuse est fondamental en photographie de portrait — la lumière ne se contente pas d'éclairer, elle raconte.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-contact" data-portfolio="photo">
+  <section class="sec">
+    <div class="sh"><div><p class="stag">Contact</p><h2 class="stit">Parlons<br>projet</h2></div></div>
+    <div class="cwrap">
+      <div>
+        <div class="crow"><div class="cbul"></div><div><p class="ctype">Téléphone</p><a href="tel:0783978473" class="cval">07 83 97 84 73</a></div></div>
+        <div class="crow"><div class="cbul"></div><div><p class="ctype">Email</p><a href="mailto:emeline.argans@gmail.com" class="cval">emeline.argans@gmail.com</a></div></div>
+        <div class="crow"><div class="cbul"></div><div><p class="ctype">Instagram</p><a href="https://www.instagram.com/pixemyy" target="_blank" class="cval">@pixemyy</a></div></div>
+        <div class="crow"><div class="cbul"></div><div><p class="ctype">LinkedIn</p><a href="https://www.linkedin.com/in/emeline-argans-6334692a2" target="_blank" class="cval">Emeline Argans</a></div></div>
+        <div class="crow" style="border:none;"><div class="cbul"></div><div><p class="ctype">Localisation</p><span class="cval" style="cursor:default;">Bordeaux, France</span></div></div>
+        <div style="margin-top:2.5rem;padding-top:2rem;border-top:.5px solid var(--cream3);">
+          <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;margin-bottom:.6rem;">Modèles</p>
+          <p style="font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:2.2;">Diane Charmasson–Tirquit · Jibril Kongo<br>Noa Chouquet · Elora Républicain<br>Laura Cocq–Duche · Tatoueurs APT 235<br>Lola Sauvourel · Kim Bironneau<br>Licia Barbier · Yohan Thuries · Faustine Rouyre</p>
+        </div>
+      </div>
+      <div>
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/YScBTKrP/Portrait-moi.jpg" alt="Emeline Argans" class="cphoto">
+        <svg style="margin-top:1.5rem;width:95px;" viewBox="0 0 100 42" fill="none"><path d="M4 26 L14 13 L24 33 L36 9 L48 28 L60 4 L72 25 L84 15 L94 28" stroke="#5A5828" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </section>
+  <div class="insta-sec">
+    <p class="insta-handle">@pixemyy</p>
+    <p class="insta-sub">Retrouvez davantage de photos sur Instagram</p>
+    <a href="https://www.instagram.com/pixemyy" target="_blank" rel="noopener" class="btn fill" style="display:inline-flex;">Voir le profil ↗</a>
+  </div>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">Photographie</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page active" id="pg-accueil-ino" data-portfolio="ino">
+  <section class="hero">
+    <div class="hero-l">
+      <p class="eyebrow">Mes créations — 1ère, 2ème & 3ème année<br>BUT Information du Numérique<br>IUT Bordeaux Montaigne · Avril 2025</p>
+      <h1 class="big-name" style="font-size:clamp(2.8rem,5.5vw,5rem);"><em>Portfolio</em>BUT INO</h1>
+      <div class="cta-row">
+        <a href="mailto:emeline.argans@gmail.com" class="btn fill">emeline.argans@gmail.com</a>
+        <button class="btn outline" onclick="goPage('ino','apropos-ino')">À propos</button>
+        <button class="btn outline" onclick="switchPortfolio('photo')">← Portfolio Photo</button>
+      </div>
+      <svg style="margin-top:2.5rem;width:78px;display:block;" viewBox="0 0 80 60" fill="none">
+        <path d="M10 12 L20 7 L15 22 L25 17 L20 32" stroke="#5A5828" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M32 10 L42 5 L37 20 L47 15 L42 30" stroke="#5A5828" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M6 44 L56 41" stroke="#5A5828" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10 52 L60 48" stroke="#5A5828" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="hero-r" style="background:var(--ink);">
+      <img referrerpolicy="no-referrer" src="https://i.postimg.cc/YScBTKrP/Portrait-moi.jpg" alt="Emeline Argans" style="opacity:.85;">
+      <span class="hero-tag">Portfolio BUT INO</span>
+    </div>
+  </section>
+  <div class="idx-bar">
+    <a href="#" onclick="goPage('ino','ecrit');return false;">01 / Écrit</a>
+    <a href="#" onclick="goPage('ino','oral');return false;">02 / Oral</a>
+    <a href="#" onclick="goPage('ino','osint');return false;">03 / OSINT</a>
+    <a href="#" onclick="goPage('ino','pao');return false;">04 / PAO</a>
+    <a href="#" onclick="goPage('ino','videos');return false;">05 / Vidéos</a>
+    <a href="#" onclick="goPage('ino','photos-ino');return false;">06 / Photos</a>
+    <a href="#" onclick="goPage('ino','apropos-ino');return false;">À propos</a>
+  </div>
+    <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, OSINT, vidéo, photo, PAO. Des projets concrets et créatifs qui reflètent mon implication et mon désir constant d'apprendre.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+<footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-apropos-ino" data-portfolio="ino">
+  <section class="about-layout">
+    <div class="about-img" style="background:var(--ink);">
+      <img referrerpolicy="no-referrer" src="https://i.postimg.cc/YScBTKrP/Portrait-moi.jpg" alt="Emeline Argans" style="opacity:.8;">
+    </div>
+    <div class="about-content">
+      <p class="stag">À propos de moi</p>
+      <h2 class="stit" style="margin-bottom:2.5rem;">Présentation</h2>
+      <div class="about-block">
+        <p class="about-block-title">Qui suis-je ?</p>
+        <p>Je suis quelqu'un de curieuse et créative, toujours en mouvement. La photographie occupe une place importante dans mon parcours créatif. L'ensemble du processus me passionne : créer une ambiance, partager le moment avec les différents modèles, puis prendre le temps de sélectionner et retoucher les images pour <em style="font-family:'Playfair Display',serif;color:var(--kaki);">raconter ce qui s'y est vécu</em>. Chaque shooting est différent.</p>
+      </div>
+      <div class="about-block">
+        <p class="about-block-title">Ma vision</p>
+        <p>Au cours de mes trois années de BUT Information-Communication, j'ai développé un panel de compétences variées à travers des projets concrets, créatifs et professionnalisants. Ce portfolio retrace mon évolution autour de six axes : l'écrit, l'oral, la photographie, la vidéo, l'analyse et la PAO.</p>
+      </div>
+      <div class="about-block">
+        <p class="about-block-title">Parcours & formation</p>
+        <p>3ème année de BUT Information-Communication, parcours Information du Numérique à l'IUT Bordeaux Montaigne. Ces passions nourrissent mon regard sur la communication et renforcent mon envie de créer du lien à travers les images, les mots et les idées.</p>
+      </div>
+      <div class="cta-row" style="margin-top:2rem;">
+        <a href="mailto:emeline.argans@gmail.com" class="btn fill">emeline.argans@gmail.com</a>
+        <a href="https://www.instagram.com/pixemyy" target="_blank" class="btn outline">@pixemyy</a>
+        <a href="https://www.linkedin.com/in/emeline-argans-6334692a2" target="_blank" class="btn outline">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+    <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, OSINT, vidéo, photo, PAO. Des projets concrets et créatifs qui reflètent mon implication et mon désir constant d'apprendre.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+<footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-ecrit" data-portfolio="ino">
+  <section class="sec">
+    <div class="ino-2col">
+      <div>
+        <p class="ino-sub">01 / Compétence</p>
+        <h2 class="ino-big">Écrit</h2>
+        <p class="ino-body">Au fil de ma formation, j'ai appris à adapter mon écriture en fonction des supports, des publics et des objectifs de communication. Articles de blog, scripts vidéo, interviews, publications réseaux sociaux, dossiers écrits — j'ai développé une plume à la fois claire, structurée et créative.</p>
+        <div class="ino-tags">
+          <a class="ino-tag" href="https://www.canva.com/design/DAGUZaH7pRQ/lgI32kxJQ_EMorWrQKvFgQ/edit" target="_blank" rel="noopener">Sémiologie ↗</a>
+          <a class="ino-tag" href="https://docs.google.com/document/d/1vsy-keGbX-bC0rTGmKX5OuZaYVBfMnG1GqbbXcG-fRY/edit?usp=sharing" target="_blank" rel="noopener">Veille SNCF ↗</a>
+          <a class="ino-tag" href="https://docs.google.com/document/d/1Ws2BVJKXBuLjEIRhtDYPgkB-2m5NVLzsNtXsUooIrCA/edit?usp=sharing" target="_blank" rel="noopener">MOOK ↗</a>
+          <a class="ino-tag" href="https://www.canva.com/design/DAGYQue6x7w/befJl4kby4zhIuFoVVI2wg/edit" target="_blank" rel="noopener">Tec de Co ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:#3A3818;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">3A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#3A3818;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">3A</span>
+          <p class="ino-csub">Challenge de la data — Finale Tours</p>
+          <p class="ino-ct">🏆 Projet DakoData</p>
+          <p class="ino-cp">Projet réalisé en équipe avec Elora Républicain, Zoé Pivot et Noella Fautrier Poisson — lauréates de la finale du Challenge de la Data à Tours. Conception et rédaction du dossier écrit présentant notre démarche, nos analyses et nos recommandations.</p>
+          <div style="display:flex;gap:.75rem;margin-top:.9rem;flex-wrap:wrap;">
+            <a href="https://docs.google.com/document/d/1NZUxuSYYG9fnG4HAgJiNXfSUPhQxIV8QPBWMUJLbLdg/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le dossier ↗</a>
+            <a href="https://emelineargans.github.io/DAKODATAA/" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le site ↗</a>
+          </div>
+        </div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#3A3818;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">3A</span>
+          <p class="ino-csub">DM2I</p>
+          <p class="ino-ct">IA et Musique</p>
+          <p class="ino-cp">Poster infographique réalisé dans le cadre du projet DM2I — étude de l'impact du streaming et de l'IA sur la musique indépendante. Rédaction des contenus et structuration de l'information.</p>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.9rem;">
+            <a href="https://docs.google.com/document/d/1NZUxuSYYG9fnG4HAgJiNXfSUPhQxIV8QPBWMUJLbLdg/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le doc ↗</a>
+            <a href="https://noellafautrier.github.io/Site-DMi/index.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le site ↗</a>
+          </div>
+        </div>
+        <div style="background:#5A5828;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">2A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Veille SNCF</p>
+          <p class="ino-ct">Challenge de la Veille</p>
+          <p class="ino-cp">Écriture stratégique et synthétique. Bourges, Capitale Européenne 2028 — livrables adaptés à une commande professionnelle réelle. Agence Convergence · Tours 2025</p>
+          <a href="https://docs.google.com/document/d/1vsy-keGbX-bC0rTGmKX5OuZaYVBfMnG1GqbbXcG-fRY/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le dossier ↗</a>
+        </div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Sémiologie</p>
+          <p class="ino-ct">Endométriose</p>
+          <p class="ino-cp">Dossier d'analyse sémiotique — écriture rigoureuse, sensible et argumentée, mobilisant des références théoriques. Avec Républicain E. & Sauvourel L.</p>
+          <a href="https://www.canva.com/design/DAGUZaH7pRQ/lgI32kxJQ_EMorWrQKvFgQ/edit" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le dossier ↗</a>
+        </div>
+        
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Winter Ahead</p>
+          <p class="ino-ct">MOOK</p>
+          <p class="ino-cp">Enquête en monde ouvert. Écriture journalistique, narration, adaptation au format mook. Avec Delsuc L., Kongo J., Sauvourel L.</p>
+          <a href="https://docs.google.com/document/d/1Ws2BVJKXBuLjEIRhtDYPgkB-2m5NVLzsNtXsUooIrCA/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le texte ↗</a>
+        </div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Tec de Co</p>
+          <p class="ino-ct">@la_bijoutiere_rit</p>
+          <p class="ino-cp">Techniques de communication appliquées à une créatrice de bijoux — stratégie éditoriale, création de contenu, analyse de secteur.</p>
+          <a href="https://www.canva.com/design/DAGYQue6x7w/befJl4kby4zhIuFoVVI2wg/edit" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le dossier ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, OSINT, vidéo, photo, PAO.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-oral" data-portfolio="ino">
+  <section class="sec">
+    <div class="ino-2col">
+      <div>
+        <p class="ino-sub">02 / Compétence</p>
+        <h2 class="ino-big">Oral</h2>
+        <p class="ino-body">Tout au long de ma formation, j'ai eu de nombreuses occasions de prendre la parole en public — présentations de projets, exposés, oraux professionnels. J'ai appris à structurer mes discours, capter l'attention et adapter mon ton selon le contexte.</p>
+        <div class="ino-tags">
+          <a class="ino-tag" href="https://canva.link/9f4tpbhs5w2fsvo" target="_blank" rel="noopener">Portfolio 1A ↗</a>
+          <a class="ino-tag" href="https://canva.link/z53wwi2o1hpkivs" target="_blank" rel="noopener">Veille SNCF ↗</a>
+          <a class="ino-tag" href="https://canva.link/4xt6wvixlqrnkho" target="_blank" rel="noopener">Anglais 1 ↗</a>
+          <a class="ino-tag" href="https://canva.link/ngcs6qg1ygw5aok" target="_blank" rel="noopener">Anglais 2 ↗</a>
+          <a class="ino-tag" href="https://canva.link/4958vrn971fv2rz" target="_blank" rel="noopener">MOOK 1 ↗</a>
+          <a class="ino-tag" href="https://canva.link/2jmcjj2hf760580" target="_blank" rel="noopener">MOOK 2 ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:#3A3818;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">3A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#3A3818;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">3A</span>
+          <p class="ino-csub">Challenge de la data — Finale Tours</p>
+          <p class="ino-ct">🏆 Projet DakoData</p>
+          <p class="ino-cp">Projet réalisé en équipe avec Elora Républicain, Zoé Pivot et Noella Fautrier Poisson — lauréates de la finale du Challenge de la Data à Tours.</p>
+          <div style="display:flex;gap:.75rem;margin-top:.9rem;flex-wrap:wrap;">
+            <a href="https://docs.google.com/document/d/1NZUxuSYYG9fnG4HAgJiNXfSUPhQxIV8QPBWMUJLbLdg/edit?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le dossier ↗</a>
+            <a href="https://emelineargans.github.io/DAKODATAA/" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le site ↗</a>
+          </div>
+        </div>
+        <div style="background:#5A5828;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">2A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Veille SNCF</p>
+          <p class="ino-ct">Challenge de la Veille</p>
+          <p class="ino-cp">Prise de parole collaborative, argumentation claire, adaptation à un public professionnel — Challenge de la Veille, Tours 2025.</p>
+          <a href="https://canva.link/z53wwi2o1hpkivs" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir ↗</a>
+        </div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Soutenance & présentation</p>
+          <p class="ino-ct">MOOK</p>
+          <p class="ino-cp">Trois registres maîtrisés : pitch fun et engageant, présentation d'enquête, soutenance finale professionnelle.</p>
+          <div style="display:flex;gap:.75rem;margin-top:.9rem;flex-wrap:wrap;">
+            <a href="https://canva.link/4958vrn971fv2rz" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Présentation ↗</a>
+            <a href="https://canva.link/2jmcjj2hf760580" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Soutenance ↗</a>
+          </div>
+        </div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Présentations & projets</p>
+          <p class="ino-ct">Anglais</p>
+          <p class="ino-cp">Emoji Analysis, The Little Earthquake, Portable Blender, Behind the Sound — présentations, débats et capsules audio en anglais.</p>
+          <div style="display:flex;gap:.75rem;margin-top:.9rem;flex-wrap:wrap;">
+            <a href="https://canva.link/4xt6wvixlqrnkho" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Projet 1 ↗</a>
+            <a href="https://canva.link/ngcs6qg1ygw5aok" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Projet 2 ↗</a>
+          </div>
+        </div>
+        <div style="background:#7A7840;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">1A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">1A</span>
+          <p class="ino-csub">Portfolio 1A</p>
+          <p class="ino-ct">Oral de fin d'année</p>
+          <p class="ino-cp">Mise en lumière des compétences développées sur toute l'année autour des axes "déployer", "partager", "décrypter" et "veiller".</p>
+          <a href="https://canva.link/9f4tpbhs5w2fsvo" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, OSINT, vidéo, photo, PAO.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-osint" data-portfolio="ino">
+  <section class="sec">
+    <div class="ino-2col">
+      <div>
+        <p class="ino-sub">03 / Compétence</p>
+        <h2 class="ino-big">OSINT</h2>
+        <p class="ino-body">L'OSINT (Open Source Intelligence) consiste à collecter et analyser des informations à partir de sources ouvertes. À travers ces projets, j'ai appris à croiser des données, reconstituer des parcours et construire des récits à partir de traces numériques.</p>
+        <div class="ino-tags">
+          <a class="ino-tag" href="https://www.osint4fun.eu/challenge/looking-for-emma" target="_blank" rel="noopener">La Disparition d'Emma ↗</a>
+          <a class="ino-tag" href="https://drive.google.com/file/d/1orCmRhPG9v_XJA-ha0zsulQELBJAzEyS/view?usp=sharing" target="_blank" rel="noopener">MOOK Winter Ahead ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+
+        <div style="background:#3A3818;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">3A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#3A3818;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">3A</span>
+          <p class="ino-csub">CTF — OSINT4FUN</p>
+          <p class="ino-ct">La Disparition d'Emma</p>
+          <p class="ino-cp">Capture The Flag scénarisé : nous avons conçu l'histoire, rédigé le scénario et créé des pistes sur les réseaux sociaux pour guider les participants dans leur enquête numérique. Un projet alliant narration, création de contenu et maîtrise des techniques OSINT.</p>
+          <a href="https://www.osint4fun.eu/challenge/looking-for-emma" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le challenge ↗</a>
+        </div>
+
+        <div style="background:#5A5828;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">2A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Winter Ahead</p>
+          <p class="ino-ct">MOOK</p>
+          <p class="ino-cp">Enquête en monde ouvert sur les lieux emblématiques de l'artiste Winter Ahead. Recherche d'images, géolocalisation, reconstitution de parcours — un travail rigoureux alliant méthode OSINT et écriture journalistique. Avec Delsuc L., Kongo J., Sauvourel L.</p>
+          <a href="https://drive.google.com/file/d/1orCmRhPG9v_XJA-ha0zsulQELBJAzEyS/view?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le MOOK ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, OSINT, vidéo, photo, PAO.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-pao" data-portfolio="ino">
+  <section class="sec">
+    <div class="ino-2col">
+      <div>
+        <p class="ino-sub">06 / Compétence</p>
+        <h2 class="ino-big">PAO</h2>
+        <p class="ino-body">Adobe InDesign et les outils de PAO — organiser l'information de manière cohérente, jouer avec les typographies, les images et les éléments visuels pour créer des supports esthétiques et fonctionnels.</p>
+        <div class="ino-tags">
+          <span class="ino-tag">Guide d'utilisation</span>
+          <span class="ino-tag">MOOK — Erevna I</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:#3A3818;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">3A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#3A3818;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">3A</span>
+          <p class="ino-csub">DM2I</p>
+          <p class="ino-ct">IA et Musique</p>
+          <div class="small-img" style="margin:.75rem 0;" onclick="openLb(this)">
+            <img referrerpolicy="no-referrer" src="https://i.postimg.cc/B6VCQmpw/poster.png" alt="DM2I — IA et Musique, poster infographique">
+          </div>
+          <p class="ino-cp">Poster infographique réalisé dans le cadre du projet DM2I (Données Musicales, IA et (In)dépendance) — étude de l'impact du streaming et de l'IA sur la musique indépendante. Mise en page : hiérarchisation de données chiffrées, infographies et storytelling visuel sur un sujet complexe.</p>
+        </div>
+        <div style="background:#5A5828;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">2A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+          <p class="ino-csub">Explorer, analyser, révéler</p>
+          <p class="ino-ct">MOOK</p>
+          <p class="ino-cp">Fond noir, couleurs pastel distinctes par enquête, dynamique visuelle forte. Dark kitchens à Bordeaux, Winter Ahead, enquêtes OSINT. Prise de risques visuels et réflexion collective — l'un des projets préférés de la formation.</p>
+          <a href="https://drive.google.com/file/d/1orCmRhPG9v_XJA-ha0zsulQELBJAzEyS/view?usp=sharing" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;">Voir le MOOK ↗</a>
+        </div>
+        <div style="background:#7A7840;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;">1A</div>
+        <div class="ino-card brd">
+          <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">1A</span>
+          <p class="ino-csub">Guide d'utilisation</p>
+          <p class="ino-ct">"T'es perdu ? Arrêtes !"</p>
+          <div style="margin:.75rem 0;overflow:hidden;cursor:zoom-in;border:.5px solid var(--cream3);max-width:240px;" onclick="openLb(this)">
+            <img referrerpolicy="no-referrer" src="https://i.postimg.cc/kgx78sYP/Annotation-2024-04-09-100300.png" alt="Guide d'utilisation — T'es perdu ? Arrêtes !" style="width:100%;display:block;">
+          </div>
+          <p class="ino-cp">Guide destiné aux futurs élèves de 1ère année — comptes IUT, Wi-Fi, conseils pratiques. Design dynamique et hiérarchisation claire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, OSINT, vidéo, photo, PAO. Des projets concrets et créatifs qui reflètent mon implication et mon désir constant d'apprendre.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-videos" data-portfolio="ino">
+  <section class="sec">
+    <div class="ino-2col">
+      <div>
+        <p class="ino-sub">05 / Compétence</p>
+        <h2 class="ino-big">Vidéos</h2>
+        <p class="ino-body">De la préproduction au montage, des compétences solides en création vidéo. Script, cadrage, filmage, montage fluide et dynamique. La vidéo m'a permis d'exprimer ma créativité tout en respectant des contraintes techniques et narratives.</p>
+
+        <div class="ino-tags">
+          <span class="ino-tag">Interview stage ↗</span>
+          <span class="ino-tag">Rapport de stage ↗</span>
+          <a class="ino-tag" href="https://youtu.be/N-upRBPrm0I" target="_blank" rel="noopener">Doritos ↗</a>
+          <a class="ino-tag" href="https://youtu.be/uMvqNDT-hnw" target="_blank" rel="noopener">Victorious ↗</a>
+          <a class="ino-tag" href="https://youtu.be/nw_myRuVf-Q" target="_blank" rel="noopener">Fiction ↗</a>
+          <a class="ino-tag" href="https://youtu.be/djHkLjHyD-8" target="_blank" rel="noopener">Documentaire BTS ↗</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+        <div style="background:#3A3818;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;grid-column:1/-1;">3A</div>
+        <div style="border:.5px solid var(--cream3);overflow:hidden;">
+          <a href="https://youtube.com/shorts/WOAsvPJPtOA" target="_blank" rel="noopener" style="display:block;position:relative;overflow:hidden;aspect-ratio:9/16;max-width:180px;margin:0 auto;">
+            <img src="https://img.youtube.com/vi/WOAsvPJPtOA/hqdefault.jpg" alt="Interview réalisée en stage" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,22,20,.35);">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="rgba(90,88,40,.85)"/><polygon points="21,17 38,26 21,35" fill="#FAF8F4"/></svg>
+            </div>
+          </a>
+          <div style="padding:1.25rem;background:var(--cream2);">
+            <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#3A3818;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">3A</span>
+            <p style="font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.25rem;">Stage — Interview</p>
+            <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;">Interview réalisée en stage</p>
+            <p style="font-size:.78rem;line-height:1.75;color:var(--ink2);">Interview réalisée et montée lors de mon stage en 2026.</p>
+            <a href="https://youtube.com/shorts/WOAsvPJPtOA" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;;margin-top:.75rem;">Voir sur YouTube ↗</a>
+          </div>
+        </div>
+
+        <div style="background:#5A5828;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;grid-column:1/-1;">2A</div>
+        <div style="border:.5px solid var(--cream3);overflow:hidden;">
+          <a href="https://youtu.be/b7DjPFoN0fk" target="_blank" rel="noopener" style="display:block;position:relative;overflow:hidden;aspect-ratio:16/9;">
+            <img src="https://img.youtube.com/vi/b7DjPFoN0fk/hqdefault.jpg" alt="Compte rendu de stage" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,22,20,.35);">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="rgba(90,88,40,.85)"/><polygon points="21,17 38,26 21,35" fill="#FAF8F4"/></svg>
+            </div>
+          </a>
+          <div style="padding:1.25rem;background:var(--cream2);">
+            <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+            <p style="font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.25rem;">Stage — Compte rendu</p>
+            <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;">Compte rendu de stage</p>
+            <p style="font-size:.78rem;line-height:1.75;color:var(--ink2);">Compte rendu de stage présenté en format vidéo — 2025.</p>
+            <a href="https://youtu.be/b7DjPFoN0fk" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;;margin-top:.75rem;">Voir sur YouTube ↗</a>
+          </div>
+        </div>
+
+        <div style="border:.5px solid var(--cream3);overflow:hidden;">
+          <a href="https://youtu.be/nw_myRuVf-Q" target="_blank" rel="noopener" style="display:block;position:relative;overflow:hidden;aspect-ratio:16/9;">
+            <img src="https://img.youtube.com/vi/nw_myRuVf-Q/hqdefault.jpg" alt="Journal de l'IUT n°666" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,22,20,.35);">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="rgba(90,88,40,.85)"/><polygon points="21,17 38,26 21,35" fill="#FAF8F4"/></svg>
+            </div>
+          </a>
+          <div style="padding:1.25rem;background:var(--cream2);">
+            <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+            <p style="font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.25rem;">Fiction</p>
+            <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;">Journal de l'IUT n°666</p>
+            <p style="font-size:.78rem;line-height:1.75;color:var(--ink2);">Ce projet de fiction, entièrement imaginé, tourné et monté à l'IUT, a été une aventure créative et humaine. L'un des moments les plus marquants de la formation.</p>
+            <a href="https://youtu.be/nw_myRuVf-Q" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;;margin-top:.75rem;">Voir sur YouTube ↗</a>
+          </div>
+        </div>
+
+        <div style="border:.5px solid var(--cream3);overflow:hidden;">
+          <a href="https://youtu.be/djHkLjHyD-8" target="_blank" rel="noopener" style="display:block;position:relative;overflow:hidden;aspect-ratio:16/9;">
+            <img src="https://img.youtube.com/vi/djHkLjHyD-8/hqdefault.jpg" alt="Format YouTube" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,22,20,.35);">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="rgba(90,88,40,.85)"/><polygon points="21,17 38,26 21,35" fill="#FAF8F4"/></svg>
+            </div>
+          </a>
+          <div style="padding:1.25rem;background:var(--cream2);">
+            <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#5A5828;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">2A</span>
+            <p style="font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.25rem;">Documentaire — BTS</p>
+            <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;">Format YouTube</p>
+            <p style="font-size:.78rem;line-height:1.75;color:var(--ink2);">Toutes les étapes : script, tournage face cam en solo, montage avec images et texte intégrés. Expression libre sur un sujet passionné.</p>
+            <a href="https://youtu.be/djHkLjHyD-8" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;;margin-top:.75rem;">Voir sur YouTube ↗</a>
+          </div>
+        </div>
+
+        <div style="background:#7A7840;color:#FAF8F4;padding:.5rem 1rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.25rem;grid-column:1/-1;">1A</div>
+        <div style="border:.5px solid var(--cream3);overflow:hidden;">
+          <a href="https://youtu.be/N-upRBPrm0I" target="_blank" rel="noopener" style="display:block;position:relative;overflow:hidden;aspect-ratio:16/9;">
+            <img src="https://img.youtube.com/vi/N-upRBPrm0I/hqdefault.jpg" alt="Pub en EHPAD" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,22,20,.35);">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="rgba(90,88,40,.85)"/><polygon points="21,17 38,26 21,35" fill="#FAF8F4"/></svg>
+            </div>
+          </a>
+          <div style="padding:1.25rem;background:var(--cream2);">
+            <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">1A</span>
+            <p style="font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.25rem;">Doritos — Anglais</p>
+            <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;">Pub en EHPAD</p>
+            <p style="font-size:.78rem;line-height:1.75;color:var(--ink2);">Réalisation d'une publicité pour Doritos en anglais, tournée au sein d'un EHPAD. Participer à l'écriture du scénario m'a permis de perfectionner mes compétences en rédaction créative dans une langue étrangère.</p>
+            <a href="https://youtu.be/N-upRBPrm0I" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;;margin-top:.75rem;">Voir sur YouTube ↗</a>
+          </div>
+        </div>
+
+        <div style="border:.5px solid var(--cream3);overflow:hidden;">
+          <a href="https://youtu.be/uMvqNDT-hnw" target="_blank" rel="noopener" style="display:block;position:relative;overflow:hidden;aspect-ratio:16/9;">
+            <img src="https://img.youtube.com/vi/uMvqNDT-hnw/hqdefault.jpg" alt="Générique série" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(24,22,20,.35);">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="rgba(90,88,40,.85)"/><polygon points="21,17 38,26 21,35" fill="#FAF8F4"/></svg>
+            </div>
+          </a>
+          <div style="padding:1.25rem;background:var(--cream2);">
+            <span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;margin-bottom:.5rem;">1A</span>
+            <p style="font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.25rem;">Victorious — Anglais</p>
+            <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;">Générique série</p>
+            <p style="font-size:.78rem;line-height:1.75;color:var(--ink2);">La reproduction du générique de la série Victorious — incarner Cat Valentine, coordonner l'équipe, organiser les tournages et planifier le projet audiovisuel.</p>
+            <a href="https://youtu.be/uMvqNDT-hnw" target="_blank" rel="noopener" style="display:inline-block;margin-top:.9rem;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--kaki);text-decoration:none;border-bottom:1px solid var(--kaki);padding-bottom:.1rem;;margin-top:.75rem;">Voir sur YouTube ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+    <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, analyse, vidéo, photo, PAO. Des projets concrets et créatifs qui reflètent mon implication et mon désir constant d'apprendre.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<div class="page" id="pg-photos-ino" data-portfolio="ino">
+  <section class="sec">
+    <div class="ino-2col">
+      <div>
+        <p class="ino-sub">05 / Compétence</p>
+        <h2 class="ino-big">Photos</h2>
+        <p class="ino-body">La photographie m'a offert un espace d'expression à la fois créatif et technique. Cadrage, composition, gestion de la lumière, intention derrière chaque image. J'ai affiné mon regard et développé ma sensibilité visuelle.</p>
+        <div style="margin-top:1.75rem;">
+          <button class="btn outline" onclick="switchPortfolio('photo')">Voir le portfolio photo complet →</button>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">Photos — Études</p><h2 class="stit">"Interview"</h2></div>
+      <div class="smeta"><span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;">1A</span><br>IUT Bordeaux Montaigne<br>BUT Communication Numérique<br>Profondeur de champ — Portrait<br>Jibril Kongo &amp; Noa Chouquet</div>
+    </div>
+    <div style="max-width:580px;margin:0 auto;">
+      <div class="ph" style="aspect-ratio:4/3;max-height:360px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/XvhfJSqc/interview-Argans-Emeline.jpg" alt="Interview — Jibril Kongo & Noa Chouquet"></div>
+      <p style="margin-top:.55rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--ink);">"Interview"</span> <span style="font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">— Jibril Kongo &amp; Noa Chouquet</span></p>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ce projet consistait à mettre en scène un dialogue visuel en jouant sur la profondeur de champ : un personnage flou de dos au premier plan, un autre net en arrière-plan. Ce jeu de netteté m'a appris à diriger le regard du spectateur et à donner une intention narrative à une simple image.</p>
+      </div>
+      <div>
+        <p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retiens</p>
+        <p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Jouer sur la mise au point pour raconter une histoire m'a révélé l'importance de la composition dans la narration photographique. Chaque élément dans le cadre — net ou flou — participe au sens de l'image. C'est un exercice qui a profondément changé ma façon de regarder et de photographier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="sh">
+      <div><p class="stag">Photos — Études</p><h2 class="stit">High-Key<br>&amp; Low-Key</h2></div>
+      <div class="smeta"><span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;">1A</span><br>IUT Bordeaux Montaigne<br>BUT Communication Numérique<br>Lumière studio — Portrait<br>Charmasson Diane · Elora Républicain</div>
+    </div>
+    <div class="g2">
+      <div>
+        <div class="ph" style="aspect-ratio:3/4;max-height:380px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/HLKwxDnz/High-Argans-Emeline.jpg" alt="High-Key — Charmasson Diane"></div>
+        <p style="margin-top:.55rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--ink);">High-Key</span> <span style="font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">— Charmasson Diane</span></p>
+      </div>
+      <div>
+        <div class="ph" style="aspect-ratio:3/4;max-height:380px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/tgf3TQJD/Low-Argans-Emeline.jpg" alt="Low-Key — Elora Républicain"></div>
+        <p style="margin-top:.55rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--ink);">Low-Key</span> <span style="font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">— Elora Républicain</span></p>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Explorer deux approches opposées : le low-key, jouant sur les ombres et les contrastes forts, et le high-key, misant sur la lumière et les tonalités claires. J'ai appris à maîtriser les réglages nécessaires pour chaque ambiance, en jouant avec l'éclairage, le fond et la posture des modèles.</p></div>
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">La postproduction Photoshop a affiné l'esthétique de chaque image. Ce projet m'a permis de mieux comprendre l'importance de la lumière dans la construction d'un message visuel et d'enrichir ma pratique photographique.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh">
+      <div><p class="stag">Photos — Études</p><h2 class="stit">Habanita<br>Molinard</h2></div>
+      <div class="smeta"><span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;">1A</span><br>Reproduction publicitaire<br>Parfumeur depuis 1849<br>Studio — Photoshop<br>Laura Cocq-Duche · Emeline Argans</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;align-items:start;">
+      <div>
+        <div class="pub-ph" style="aspect-ratio:2/3;max-height:380px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/BvyT69bM/Pub-Argans-Emeline.jpg" alt="Reproduction Habanita Molinard — Emeline Argans"></div>
+        <p style="margin-top:.5rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.88rem;color:var(--ink);">Reproduction</span> <span style="font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">— Emeline Argans</span></p>
+      </div>
+      <div>
+        <div class="pub-ph" style="aspect-ratio:2/3;max-height:380px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/Jzb1DxLm/1-h-Do-WKpr-F5h-LAMm-Jku19JCQ.jpg" alt="Originale — Habanita Molinard"></div>
+        <p style="margin-top:.5rem;"><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:.88rem;color:var(--ink);">Originale</span> <span style="font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">— Habanita Molinard</span></p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.75rem;">
+        <div>
+          <div class="pub-ph" style="aspect-ratio:3/4;max-height:195px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/Zq0P4Kb7/DSC-0023-Copie-Original.jpg" alt="Pose — Emeline Argans · Photo Laura Cocq-Duche"></div>
+          <p style="margin-top:.35rem;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Pose — Emeline Argans · Photo Laura Cocq-Duche</p>
+        </div>
+        <div>
+          <div class="pub-ph" style="aspect-ratio:3/4;max-height:195px;" onclick="openLb(this)"><img referrerpolicy="no-referrer" src="https://i.postimg.cc/9fSdM50P/IMG-4544.png" alt="Pose — Emeline Argans · Photo Diane Charmasson" style="object-position:center 35%;"></div>
+          <p style="margin-top:.35rem;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Pose — Emeline Argans · Photo Diane Charmasson</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Pour ce projet, j'ai endossé un double rôle : photographe et modèle. L'objectif était de reproduire une publicité de parfum — Habanita Molinard — en respectant son esthétique, son ambiance et sa composition visuelle.</p></div>
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">La phase de postproduction sur Photoshop a consolidé mes compétences en retouche, en ajustant les teintes et les contrastes pour me rapprocher au maximum de l'original, tout en développant mon œil critique.</p></div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="sh">
+      <div><p class="stag">Photos — Études</p><h2 class="stit">3 Éclairages</h2></div>
+      <div class="smeta"><span style="display:inline-block;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;background:#7A7840;color:#FAF8F4;padding:.2rem .55rem;border-radius:2px;">1A</span><br>Maîtrise de la lumière<br>Portrait studio — Noir &amp; Blanc<br>Charmasson Diane</div>
+    </div>
+    <div style="max-width:720px;margin:0 auto;">
+      <div class="ph" style="aspect-ratio:21/9;overflow:hidden;" onclick="openLb(this)">
+        <img referrerpolicy="no-referrer" src="https://i.postimg.cc/HLKwxDnt/Eclairage-Argans-Emeline.jpg" alt="3 éclairages — Charmasson Diane" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:.5rem;">
+        <p class="pc" style="color:var(--kaki);font-weight:500;text-align:center;">Éclairage de biais</p>
+        <p class="pc" style="color:var(--kaki);font-weight:500;text-align:center;">Éclairage de face</p>
+        <p class="pc" style="color:var(--kaki);font-weight:500;text-align:center;">Éclairage libre — Clair / Obscur</p>
+      </div>
+    </div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:.5px solid var(--cream3);display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Le projet</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Expérimenter trois types de lumières : de face, de biais, et un éclairage libre en clair-obscur. J'ai pu comparer leurs effets sur le sujet, affiner mes réglages en studio et comprendre l'impact de chaque choix lumineux sur l'ambiance générale de la photo.</p></div>
+      <div><p style="font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--kaki);margin-bottom:.65rem;font-weight:500;">Ce que j'en retire</p><p style="font-size:.88rem;line-height:1.85;color:var(--ink2);">Ces exercices ont été très formateurs, autant sur le plan technique que créatif. Comprendre l'impact de chaque source lumineuse est fondamental en photographie de portrait — la lumière ne se contente pas d'éclairer, elle raconte.</p></div>
+    </div>
+  </section>
+
+  <section style="background:var(--ink);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;">
+    <div>
+      <p style="font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--kaki2);margin-bottom:.5rem;">Conclusion</p>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--white);margin-bottom:.75rem;">Merci !</p>
+      <p style="font-size:.8rem;line-height:1.8;color:rgba(240,234,224,.58);max-width:480px;">Ce portfolio témoigne de l'évolution de mes compétences au cours de mes trois années de BUT — écrit, oral, analyse, vidéo, photo, PAO. Des projets concrets et créatifs qui reflètent mon implication et mon désir constant d'apprendre.</p>
+    </div>
+    <a href="mailto:emeline.argans@gmail.com" class="btn fill" style="flex-shrink:0;">emeline.argans@gmail.com</a>
+  </section>
+  <footer><p>© 2026 Emeline Argans</p><span class="foot-name">BUT INO</span><p>IUT Bordeaux Montaigne</p></footer>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-x" onclick="event.stopPropagation();closeLb()">✕</button>
+  <button class="lb-arrow lb-prev" onclick="event.stopPropagation();lbNav(-1)">&#8592;</button>
+  <img src="" id="lb-img" alt="" onclick="event.stopPropagation()">
+  <button class="lb-arrow lb-next" onclick="event.stopPropagation();lbNav(1)">&#8594;</button>
+</div>
+
+<script>
+// Au chargement, on wrappe le contenu de chaque page sauf le footer
+document.querySelectorAll('.page').forEach(page => {
+  const footer = page.querySelector('footer');
+  if (!footer) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'page-body';
+  // Déplacer tous les enfants sauf footer dans le wrap
+  Array.from(page.children).forEach(child => {
+    if (child !== footer) wrap.appendChild(child);
+  });
+  page.insertBefore(wrap, footer);
+});
+
+function goPage(portfolio, page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById('pg-' + page);
+  if (t) { t.classList.add('active'); window.scrollTo(0, 0); }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.pg === page);
+  });
+}
+
+function switchPortfolio(p) {
+  document.getElementById('nl-photo').style.display = p === 'photo' ? 'flex' : 'none';
+  document.getElementById('nl-ino').style.display = p === 'ino' ? 'flex' : 'none';
+  document.getElementById('sw-photo').classList.toggle('on', p === 'photo');
+  document.getElementById('sw-ino').classList.toggle('on', p === 'ino');
+  goPage(p, p === 'photo' ? 'accueil' : 'accueil-ino');
+}
+
+let lbImgs = [], lbIdx = 0;
+
+function openLb(el) {
+  const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+  if (!img) return;
+  const page = el.closest('.page') || document.body;
+  const allImgs = Array.from(page.querySelectorAll('img')).filter(i =>
+    i.src && !i.src.includes('youtube.com') && !i.src.includes('Portrait-moi') &&
+    !i.src.includes('poster.png') && i.getAttribute('alt') !== ''
+  );
+  lbImgs = allImgs.length > 1 ? allImgs : [img];
+  lbIdx = lbImgs.indexOf(img);
+  if (lbIdx === -1) lbIdx = 0;
+  const multi = lbImgs.length > 1;
+  document.querySelector('.lb-prev').style.display = multi ? 'flex' : 'none';
+  document.querySelector('.lb-next').style.display = multi ? 'flex' : 'none';
+  document.getElementById('lb-img').src = lbImgs[lbIdx].src;
+  document.getElementById('lb').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function lbNav(dir) {
+  lbIdx = (lbIdx + dir + lbImgs.length) % lbImgs.length;
+  document.getElementById('lb-img').src = lbImgs[lbIdx].src;
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'ArrowLeft') lbNav(-1);
+});
+</script>
+
+
+</body
+<!-- VIDÉOS -->
+
+>
